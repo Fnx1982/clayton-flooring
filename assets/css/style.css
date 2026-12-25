@@ -234,3 +234,14 @@ html:not(.js) .menu-toggle{display:none}
 .nav .controls{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Contatos e opções de envio */
+.channels{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid #4b453a}
+.channels a{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 20px;padding:15px 0;border-bottom:1px solid #4b453a}
+.channels span{color:#c9beb0;font-size:15px}
+.channels strong{color:#e8ab67;font-size:19px;overflow-wrap:anywhere}
+.channels a:hover strong{color:#fff}
+.send{display:flex;flex-wrap:wrap;gap:10px}
+.send .btn{flex:1 1 150px}
+.form .btn.outline{border:1px solid #a7a29b}
+.form .send-title{flex:1 0 100%;color:#fff;font-size:14px;font-weight:700}
