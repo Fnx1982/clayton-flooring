@@ -1,8 +1,7 @@
 (() => {
   /* ===== CONTATOS: altere só aqui ===== */
-  const PHONE = '+14072055645';     // recebe o SMS
   const WHATSAPP = '14072055645';   // só números, com código do país. Vazio ('') esconde o WhatsApp
-  const EMAIL = '';                 // e-mail da empresa. Vazio ('') esconde o e-mail
+  const EMAIL = '';                 // e-mail da empresa. Vazio (''): o botão abre um e-mail SEM destinatário
   /* ==================================== */
 
   const $ = (s) => document.querySelector(s);
@@ -95,10 +94,9 @@
     $('#preview').textContent = msg;
     $('#fallback').hidden = false;
     const body = encodeURIComponent(msg);
-    const via = e.submitter ? e.submitter.value : 'sms';
+    const via = e.submitter ? e.submitter.value : (WHATSAPP ? 'whats' : 'email');
     if (via === 'whats') window.open('https://wa.me/' + WHATSAPP + '?text=' + body, '_blank', 'noopener');
-    else if (via === 'email') location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(t.subject) + '&body=' + body.replace(/%0A/g, '%0D%0A');
-    else location.href = 'sms:' + PHONE + '?body=' + body;
+    else location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(t.subject) + '&body=' + body.replace(/%0A/g, '%0D%0A');
   });
   $('#copy').addEventListener('click', async (e) => {
     const b = e.currentTarget;
